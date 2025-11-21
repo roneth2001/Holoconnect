@@ -64,11 +64,12 @@ class _CreateProfessionalAccountScreenState extends State<CreateProfessionalAcco
     try {
       final title = titleController.text.trim();
       final description = descriptionController.text.trim();
-      final keywords = _generateKeywords(title + ' ' + description);
+      final keywords = _generateKeywords('$title $description');
 
       // Create professional account object
       final professionalAccount = ProfessionalAccountModel(
         uid: _user!.uid,
+        name: _user!.name,
         title: title,
         description: description,
         keywords: keywords,

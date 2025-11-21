@@ -19,7 +19,7 @@ class UserController {
   Future<List<ProfessionalAccountModel>> getProfessionalAccounts() async {
     final snapshot = await _firestore.collection('professional_accounts').get();
     return snapshot.docs
-        .map((doc) => ProfessionalAccountModel.fromMap(doc.data() as Map<String, dynamic>))
+        .map((doc) => ProfessionalAccountModel.fromMap(doc.data()))
         .toList();
   }
 
@@ -33,7 +33,7 @@ class UserController {
         .get();
 
     return snapshot.docs
-        .map((doc) => ProfessionalAccountModel.fromMap(doc.data() as Map<String, dynamic>))
+        .map((doc) => ProfessionalAccountModel.fromMap(doc.data()))
         .toList();
   }
 

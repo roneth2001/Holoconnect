@@ -10,6 +10,7 @@ class ProfessionalViewScreen extends StatelessWidget {
   final ProfessionalAccountModel professional;
 
   final bool isOwner;
+  
 
   const ProfessionalViewScreen({
     super.key,

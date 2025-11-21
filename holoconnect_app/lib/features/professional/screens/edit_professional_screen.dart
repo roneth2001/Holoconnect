@@ -51,11 +51,12 @@ class _EditProfessionalAccountScreenState extends State<EditProfessionalAccountS
     try {
       final updatedTitle = titleController.text.trim();
       final updatedDescription = descriptionController.text.trim();
-      final keywords = _generateKeywords(updatedTitle + ' ' + updatedDescription);
+      final keywords = _generateKeywords('$updatedTitle $updatedDescription');
 
       final updatedAccount = ProfessionalAccountModel(
         uid: widget.professionalAccount.uid,
         title: updatedTitle,
+        name: widget.professionalAccount.name,
         description: updatedDescription,
         keywords: keywords,
       );

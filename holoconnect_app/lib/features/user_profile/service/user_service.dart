@@ -39,7 +39,7 @@ class UserService {
     try {
       final snapshot = await _firestore.collection('professional_accounts').get();
       return snapshot.docs
-          .map((doc) => ProfessionalAccountModel.fromMap(doc.data() as Map<String, dynamic>))
+          .map((doc) => ProfessionalAccountModel.fromMap(doc.data()))
           .toList();
     } catch (e) {
       rethrow;
@@ -57,7 +57,7 @@ class UserService {
           .get();
 
       return snapshot.docs
-          .map((doc) => ProfessionalAccountModel.fromMap(doc.data() as Map<String, dynamic>))
+          .map((doc) => ProfessionalAccountModel.fromMap(doc.data()))
           .toList();
     } catch (e) {
       rethrow;

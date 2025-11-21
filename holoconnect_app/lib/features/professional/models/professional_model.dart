@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class ProfessionalAccountModel {
   final String uid;
   final String title;
+  final String name;
   final String description;
   final List<String> keywords;
   final DateTime? createdAt;
@@ -10,6 +11,7 @@ class ProfessionalAccountModel {
 
   ProfessionalAccountModel({
     required this.uid,
+    required this.name,
     required this.title,
     required this.description,
     required this.keywords,
@@ -24,6 +26,7 @@ class ProfessionalAccountModel {
     return ProfessionalAccountModel(
       uid: map['uid'] ?? '',
       title: map['title'] ?? '',
+      name: map['name'] ?? '',
       description: map['description'] ?? '',
       keywords: List<String>.from(map['keywords'] ?? []),
       createdAt: map['createdAt'] != null
@@ -63,6 +66,7 @@ class ProfessionalAccountModel {
     return ProfessionalAccountModel(
       uid: uid ?? this.uid,
       title: title ?? this.title,
+      name: name ?? name,
       description: description ?? this.description,
       keywords: keywords ?? this.keywords,
       createdAt: createdAt ?? this.createdAt,

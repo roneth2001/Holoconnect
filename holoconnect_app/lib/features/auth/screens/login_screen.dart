@@ -6,6 +6,8 @@ import 'package:holoconnect_app/core/utils/helpers.dart';
 import 'package:holoconnect_app/core/utils/validators.dart';
 import 'package:holoconnect_app/core/widgets/app_button.dart';
 import 'package:holoconnect_app/core/widgets/app_input_field.dart';
+import 'package:holoconnect_app/home/screen.dart';
+import 'package:holoconnect_app/services/firebase_auth_service.dart';
 
 // Import your AuthService (when ready)
 // import '../../services/auth_service.dart';
@@ -32,12 +34,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
     try {
       // TODO: integrate Firebase Auth
-      // await AuthService.login(emailController.text, passwordController.text);
+      await FirebaseAuthService.instance.signInWithEmailAndPassword(email: emailController.text, password: passwordController.text);
 
       Helpers.showSnackBar(context, "Login successful!", color: AppColors.success);
 
       // TODO: Navigate to home screen
-      // Helpers.navigateReplace(context, const HomeScreen());
+      Helpers.navigateReplace(context, const HomeScreen());
 
     } catch (e) {
       Helpers.showSnackBar(context, "Login failed: $e", color: AppColors.error);
